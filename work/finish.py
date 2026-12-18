@@ -1,0 +1,5 @@
+﻿from pathlib import Path
+p=Path('map.tpl')
+s=p.read_text(encoding='utf-8-sig').replace('let occupied=[],F=map.clientWidth<510?11:13','let occupied=[],F=map.clientWidth<510?11:13').replace("label(13,-27,'팔정도',0,'#856337')","label(9,-43,'팔정도',0,'#856337')").replace('label(x,y-(mark?11/z:0),n,j,','label(x,y-(mark?11/z:0)+(j===28?9:0),n,j,').replace('let w=(n.length*F+7)/z,h=(F+5)/z','let w=(n.length*F+4)/z,h=(F+3)/z').replace('let mark=', 'let mark=').replace('mark=compare||!i||j===selected','mark=compare||(!i&&(j<30||j===39||z>fit*1.4))||j===selected').replace('if(j===selected||z<fit*1.4&&key.indexOf(j)>23&&!compare)','if(j===selected||z<=fit*1.4&&key.indexOf(j)>23&&!compare&&i)').replace('if(mark){','if(!i&&!mark)continue; if(mark){').replace('if(!always&&occupied.some','if(!always&&occupied.some')
+s=s.replace('e.offsetX-map.clientWidth/2,e.offsetY-map.clientHeight/2','e.clientX-map.getBoundingClientRect().left-map.clientWidth/2,e.clientY-map.getBoundingClientRect().top-map.clientHeight/2')
+p.write_text(s,encoding='utf8')

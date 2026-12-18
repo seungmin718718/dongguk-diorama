@@ -1,0 +1,4 @@
+﻿const src=require('fs').readFileSync('../outputs/Dongguk-Terrain.html','utf8').split('<script>')[1].split('</script>')[0]
+const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true},{get:(o,k)=>o[k]||(()=>{})}),e=()=>({children:[],style:{},setAttribute(){},scrollIntoView(){},append(a){this.children.push(a)},getContext:k=>k==='webgl2'?gl:new Proxy({getImageData:()=>({data:[]})},{get:(o,k)=>o[k]||(()=>{})})})
+const els={},doc={getElementById:id=>els[id]??=e(),createElement:e}
+new Function('document','innerWidth','innerHeight','devicePixelRatio','requestAnimationFrame',src+';draw();$("landBtn").onclick();frame(200);console.log(relief,$("rel").innerHTML.replace(/<[^>]+>/g," "));$("landBtn").onclick();for(let i=0;i<8;i++){go(i);frame(500+i*200);if(!cam.every(Number.isFinite))throw Error(i)}')(doc,1440,900,1,()=>{})
